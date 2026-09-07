@@ -1,3 +1,4 @@
+
 wb = xlsx_package.workbook
 
 styles = wb.styles
@@ -59,7 +60,11 @@ wb.add_worksheet(name: "Participantes") do |sheet|
     # Información del archivo en S3
     s3_bucket = "mn-conabio-2026"
 
-    s3_key = "media/mn/#{media.usuario_id}/#{media.original_filename}"
+    # Obtener directamente el valor almacenado en la BD
+    # sin invocar CarrierWave ni hacer consultas a S3.
+    archivo_original = media[:original_filename]
+
+    s3_key = "media/mn/#{media.usuario_id}/#{archivo_original}"
 
     s3_ruta = "s3://#{s3_bucket}/#{s3_key}"
 
@@ -78,7 +83,7 @@ wb.add_worksheet(name: "Participantes") do |sheet|
       media.categoria&.nombre_categoria,
 
       # Información S3
-      media.original_filename,
+      archivo_original,
       s3_bucket,
       s3_key,
       s3_ruta,
