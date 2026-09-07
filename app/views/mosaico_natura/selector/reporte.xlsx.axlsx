@@ -1,4 +1,3 @@
-```ruby
 wb = xlsx_package.workbook
 
 styles = wb.styles
@@ -101,4 +100,3 @@ wb.add_worksheet(name: "Participantes") do |sheet|
   end
 
 end
-```
