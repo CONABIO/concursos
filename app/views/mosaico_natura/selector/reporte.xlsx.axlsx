@@ -1,3 +1,4 @@
+```ruby
 wb = xlsx_package.workbook
 
 styles = wb.styles
@@ -12,12 +13,19 @@ wb.add_worksheet(name: "Participantes") do |sheet|
 
   sheet.add_row [
     "ID Foto",
+    "Usuario ID",
     "Nombre",
     "Edad",
     "Correo electrónico",
     "Lugar de origen",
     "Lugar donde tomó la foto",
     "Categoría",
+
+    # Información S3
+    "Archivo original",
+    "S3 Bucket",
+    "S3 Key",
+    "S3 Ruta",
 
     # Campos de media_metadatos
     "ID Metadato",
@@ -49,8 +57,16 @@ wb.add_worksheet(name: "Participantes") do |sheet|
           &.first
       end
 
+    # Información del archivo en S3
+    s3_bucket = "mn-conabio-2026"
+
+    s3_key = "media/mn/#{media.usuario_id}/#{media.original_filename}"
+
+    s3_ruta = "s3://#{s3_bucket}/#{s3_key}"
+
     sheet.add_row [
       media.id,
+      media.usuario_id,
       [
         usuario.nombre,
         usuario.apellido_paterno,
@@ -61,6 +77,12 @@ wb.add_worksheet(name: "Participantes") do |sheet|
       usuario.lugar_nacimiento,
       metadato&.localidad,
       media.categoria&.nombre_categoria,
+
+      # Información S3
+      media.original_filename,
+      s3_bucket,
+      s3_key,
+      s3_ruta,
 
       # Campos de media_metadatos
       metadato&.id,
@@ -79,3 +101,4 @@ wb.add_worksheet(name: "Participantes") do |sheet|
   end
 
 end
+```
