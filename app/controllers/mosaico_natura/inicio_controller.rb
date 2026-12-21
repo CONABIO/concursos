@@ -12,6 +12,36 @@ class MosaicoNatura::InicioController < MosaicoNatura::MosaicoNaturaController
   def terminos_condiciones
   end
 
+  def ganadores
+    require "yaml"
+    require "aws-sdk-s3"
+
+    archivo = Rails.root.join(
+      "config", "mosaico_natura", "ganadores_2026.yml"
+    )
+
+    fotografias = YAML.safe_load(File.read(archivo))
+
+    cliente = Aws::S3::Client.new(
+      CarrierWave::Uploader::Base.aws_credentials
+    )
+
+    presigner = Aws::S3::Presigner.new(client: cliente)
+
+    fotografias.each do |foto|
+      foto["url"] = presigner.presigned_url(
+        :get_object,
+        bucket: "mn-conabio-2026",
+        key: foto.fetch("s3_key"),
+        expires_in: 3600
+      )
+    end
+
+    @ganadores = fotografias.group_by do |foto|
+      foto.fetch("categoria")
+    end
+  end
+
   def finalistas
     seleccionadas = {
       "Latidos de la vida silvestre" => [

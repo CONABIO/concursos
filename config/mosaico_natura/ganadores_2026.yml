@@ -1,0 +1,225 @@
+---
+- id: 6206
+  usuario_id: 2812
+  titulo: Esperanza
+  autor: Jorge Castro Urbiola
+  categoria: LATIDOS DE LA VIDA SILVESTRE - FAUNA
+  reconocimiento: Primer lugar
+  lugar: San Luis Potosí
+  s3_key: media/mn/2812/galeria_IMG_7687.jpg
+- id: 7364
+  usuario_id: 910
+  titulo: La Reina del Bosque
+  autor: EDUARDO ESSES GRITZEWSKY
+  categoria: LATIDOS DE LA VIDA SILVESTRE - FAUNA
+  reconocimiento: Segundo lugar
+  lugar: Veracruz
+  s3_key: media/mn/910/galeria_20220624_Zongolica__DSC0080-Edit.jpg
+- id: 7153
+  usuario_id: 3308
+  titulo: Pez trípode bebé
+  autor: Frida Jonguitud Samano
+  categoria: LATIDOS DE LA VIDA SILVESTRE - FAUNA
+  reconocimiento: Mención honorífica
+  lugar: Quintana Roo
+  s3_key: media/mn/3308/galeria_pez_tripode_67.jpg
+- id: 6666
+  usuario_id: 3120
+  titulo: Nido de vida
+  autor: Paola Ruffo Ruffo
+  categoria: LATIDOS DE LA VIDA SILVESTRE - FAUNA
+  reconocimiento: Mención honorífica
+  lugar: Baja California Sur
+  s3_key: media/mn/3120/galeria_Nido_de_vida_Paola_Ruffo_Ruffo.JPG
+- id: 7154
+  usuario_id: 3308
+  titulo: Calamar de Cristal
+  autor: Frida Jonguitud Samano
+  categoria: LATIDOS DE LA VIDA SILVESTRE - FAUNA
+  reconocimiento: Mención honorífica
+  lugar: Quintana Roo
+  s3_key: media/mn/3308/galeria_calamar_de_cristal-13.jpg
+- id: 8366
+  usuario_id: 3700
+  titulo: "¿planta u hongo?"
+  autor: juan diego arias montiel
+  categoria: EL MUNDO SECRETO DE PLANTAS Y HONGOS
+  reconocimiento: Primer lugar
+  lugar: Sonora
+  s3_key: media/mn/3700/galeria_DSC02771.jpg
+- id: 7175
+  usuario_id: 3366
+  titulo: Más allá del micelio
+  autor: Jorge Alexis Figueroa Hernandez
+  categoria: EL MUNDO SECRETO DE PLANTAS Y HONGOS
+  reconocimiento: Segundo lugar
+  lugar: Chiapas
+  s3_key: media/mn/3366/galeria__DSC2144.jpg
+- id: 9212
+  usuario_id: 3761
+  titulo: La luz secreta del bosque
+  autor: Bruno Téllez Baños
+  categoria: EL MUNDO SECRETO DE PLANTAS Y HONGOS
+  reconocimiento: Mención honorífica
+  lugar: Veracruz
+  s3_key: media/mn/3761/galeria_Bruno_Tellez-2.jpg
+- id: 9573
+  usuario_id: 276
+  titulo: El costo del progreso
+  autor: Juan Manuel González Villa
+  categoria: ECOSISTEMAS Y SU GENTE
+  reconocimiento: Primer lugar
+  lugar: Michoacán
+  s3_key: media/mn/276/galeria_CTX_8541.jpg
+- id: 9946
+  usuario_id: 4060
+  titulo: PESCA DE BARRILETE NEGRO
+  autor: OSVALDO JIMENEZ ROSSINI
+  categoria: ECOSISTEMAS Y SU GENTE
+  reconocimiento: Segundo lugar
+  lugar: Oaxaca
+  s3_key: media/mn/4060/galeria_PESCA.jpg
+- id: 7978
+  usuario_id: 3626
+  titulo: Cuidando el sueño del puma
+  autor: Miguel Gerardo Ochoa Tovar
+  categoria: ECOSISTEMAS Y SU GENTE
+  reconocimiento: Mención honorífica
+  lugar: Guanajuato
+  s3_key: media/mn/3626/galeria__IMG016801.jpg
+- id: 9964
+  usuario_id: 3999
+  titulo: Custodia de vida
+  autor: Ruben Martinez Rodriguez
+  categoria: LA NATURALEZA EN DETALLE (FOTOGRAFÍA MACRO)
+  reconocimiento: Primer lugar
+  lugar: Veracruz
+  s3_key: media/mn/3999/galeria__DSC7447.jpg
+- id: 8480
+  usuario_id: 3626
+  titulo: Canibalismo arácnido
+  autor: Miguel Gerardo Ochoa Tovar
+  categoria: LA NATURALEZA EN DETALLE (FOTOGRAFÍA MACRO)
+  reconocimiento: Segundo lugar
+  lugar: Michoacán
+  s3_key: media/mn/3626/galeria_arañavsaraña.jpg
+- id: 8247
+  usuario_id: 615
+  titulo: Midiendo con luz
+  autor: Jesús Manuel López Vila
+  categoria: LA NATURALEZA EN DETALLE (FOTOGRAFÍA MACRO)
+  reconocimiento: Mención honorífica
+  lugar: Chiapas
+  s3_key: media/mn/615/galeria_medidor_del_tiempo_tamaño.jpg
+- id: 8916
+  usuario_id: 3803
+  titulo: Vector
+  autor: Yoatzin Peñaflor Téllez
+  categoria: LA NATURALEZA EN DETALLE (FOTOGRAFÍA MACRO)
+  reconocimiento: Mención honorífica
+  lugar: Ciudad de México
+  s3_key: media/mn/3803/galeria_Mosaico_natura_1.png
+- id: 8511
+  usuario_id: 3608
+  titulo: La primera luz sobre el Xinantécatl
+  autor: Luis Enrique Rodríguez Barquet
+  categoria: CoSMoS. MONTAÑAS Y SIERRAS DEL CENTRO DE MÉXICO
+  reconocimiento: Primer lugar
+  lugar: Estado de México
+  s3_key: media/mn/3608/galeria_Enrique_Barquet._COSMOS.jpg
+- id: 6217
+  usuario_id: 2845
+  titulo: Fuego en el Volcán
+  autor: Antonio Tachiquin Benito
+  categoria: CoSMoS. MONTAÑAS Y SIERRAS DEL CENTRO DE MÉXICO
+  reconocimiento: Segundo lugar
+  lugar: Morelos
+  s3_key: media/mn/2845/galeria_Fuego.jpg
+- id: 6212
+  usuario_id: 2845
+  titulo: Monolito Estelar
+  autor: Antonio Tachiquin Benito
+  categoria: CoSMoS. MONTAÑAS Y SIERRAS DEL CENTRO DE MÉXICO
+  reconocimiento: Mención honorífica
+  lugar: Querétaro
+  s3_key: media/mn/2845/galeria_Monolito_estelar.jpg
+- id: 6951
+  usuario_id: 3213
+  titulo: Testigo del Cosmos, 350 Años Bajo las Estrellas
+  autor: gabriela gonzalez vazquez
+  categoria: CoSMoS. MONTAÑAS Y SIERRAS DEL CENTRO DE MÉXICO
+  reconocimiento: Mención honorífica
+  lugar: Puebla
+  s3_key: media/mn/3213/galeria_pata_final_.jpg
+- id: 7829
+  usuario_id: 3416
+  titulo: Gigantes entre la niebla
+  autor: Octavio Geovanni Xate Huerta
+  categoria: LA NATURALEZA AL ALCANCE DE TU MANO
+  reconocimiento: Primer lugar
+  lugar: Ciudad de México
+  s3_key: media/mn/3416/galeria_IMG_20260703_220401.jpg
+- id: 10217
+  usuario_id: 2689
+  titulo: Amate en Escalada
+  autor: Kevin Daniel Romero Hernández
+  categoria: LA NATURALEZA AL ALCANCE DE TU MANO
+  reconocimiento: Segundo lugar
+  lugar: Morelos
+  s3_key: media/mn/2689/galeria_Amate.jpg
+- id: 6274
+  usuario_id: 2902
+  titulo: El ultimo guerrero
+  autor: Daniel Nuñez Gomez
+  categoria: LA NATURALEZA AL ALCANCE DE TU MANO
+  reconocimiento: Mención honorífica
+  lugar: Puebla
+  s3_key: media/mn/2902/galeria_El_último_suspiro_.JPG.jpeg
+- id: 10152
+  usuario_id: 4106
+  titulo: Grillo
+  autor: Katya Paola Martínez Martínez
+  categoria: LA NATURALEZA AL ALCANCE DE TU MANO
+  reconocimiento: Mención honorífica
+  lugar: Estado de México
+  s3_key: media/mn/4106/galeria_1000213203.jpg
+- id: 8677
+  usuario_id: 3752
+  titulo: Escondida
+  autor: Matías Pegueros Sánchez
+  categoria: TEMA LIBRE
+  reconocimiento: Primer lugar
+  lugar: Jalisco
+  s3_key: media/mn/3752/galeria_Matías_Pegueros.jpg
+- id: 8988
+  usuario_id: 3070
+  titulo: Prismas Basálticos
+  autor: Esteban Gael Ventura García
+  categoria: TEMA LIBRE
+  reconocimiento: Segundo lugar
+  lugar: Hidalgo
+  s3_key: media/mn/3070/galeria_dji_fly_20260107_160036_0089_1767845580725_photo-2.jpg
+- id: 6405
+  usuario_id: 2988
+  titulo: El cocodrilo y la flor
+  autor: Rodrigo Enrique Méndez Ramírez
+  categoria: TEMA LIBRE
+  reconocimiento: Mención honorífica
+  lugar: Campeche
+  s3_key: media/mn/2988/galeria_inbound3785304591504144799.jpg
+- id: 8281
+  usuario_id: 3696
+  titulo: Carita feliz entre flores silvestres
+  autor: María José Melgarejo Hernández
+  categoria: TEMA LIBRE
+  reconocimiento: Mención honorífica
+  lugar: Hidalgo
+  s3_key: media/mn/3696/galeria_IMG_8711.jpeg
+- id: 8385
+  usuario_id: 3485
+  titulo: Pequeña Bidxií
+  autor: Vioreny Revilla Miranda
+  categoria: TEMA LIBRE
+  reconocimiento: Mención honorífica
+  lugar: Oaxaca
+  s3_key: media/mn/3485/galeria_Pequeña_Bidxií.jpg

@@ -1,0 +1,313 @@
+<div class="ganadores-page">
+
+  <header class="ganadores-header">
+    <span>MOSAICO NATURA 2026</span>
+    <h1>Fotografías ganadoras</h1>
+    <p>Una mirada a la extraordinaria diversidad
+       natural de México a través de la fotografía.</p>
+  </header>
+
+  <% @ganadores.each do |categoria, fotografias| %>
+
+    <% primeros = fotografias.select { |f|
+      f["reconocimiento"].to_s.match?(/primer|^1/i)
+    } %>
+
+    <% segundos = fotografias.select { |f|
+      f["reconocimiento"].to_s.match?(/segundo|^2/i)
+    } %>
+
+    <% menciones = fotografias - primeros - segundos %>
+
+    <section class="ganadores-categoria">
+
+      <h2><%= categoria %></h2>
+
+      <div class="podio-grid">
+
+        <% (primeros + segundos).each do |foto| %>
+
+          <% primero = primeros.include?(foto) %>
+
+          <article class="foto-premiada <%= primero ? 'oro' : 'plata' %>">
+
+            <div class="premio-etiqueta">
+              <%= primero ? "Primer lugar" : "Segundo lugar" %>
+            </div>
+
+            <a href="<%= foto['url'] %>"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <%= image_tag foto["url"],
+                  alt: foto["titulo"],
+                  loading: "lazy" %>
+
+            </a>
+
+            <div class="foto-informacion">
+              <h3><%= foto["titulo"] %></h3>
+              <p class="foto-autor"><%= foto["autor"] %></p>
+
+              <% if foto["lugar"].present? %>
+                <p class="foto-lugar"><%= foto["lugar"] %></p>
+              <% end %>
+            </div>
+
+          </article>
+
+        <% end %>
+
+      </div>
+
+      <% if menciones.any? %>
+
+        <h3 class="menciones-titulo">Menciones honoríficas</h3>
+
+        <div class="menciones-grid">
+
+          <% menciones.each do |foto| %>
+
+            <article class="foto-mencion">
+
+              <a href="<%= foto['url'] %>"
+                 target="_blank"
+                 rel="noopener noreferrer">
+
+                <%= image_tag foto["url"],
+                    alt: foto["titulo"],
+                    loading: "lazy" %>
+
+              </a>
+
+              <div class="foto-informacion">
+                <h3><%= foto["titulo"] %></h3>
+                <p class="foto-autor"><%= foto["autor"] %></p>
+
+                <% if foto["lugar"].present? %>
+                  <p class="foto-lugar"><%= foto["lugar"] %></p>
+                <% end %>
+              </div>
+
+            </article>
+
+          <% end %>
+
+        </div>
+
+      <% end %>
+
+    </section>
+
+  <% end %>
+
+</div>
+
+<style>
+
+.ganadores-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 60px 30px 100px;
+  color: #263c32;
+}
+
+.ganadores-header {
+  text-align: center;
+  padding: 65px 20px;
+  margin-bottom: 70px;
+  background: #f0f4ee;
+  border-radius: 16px;
+}
+
+.ganadores-header span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.ganadores-header h1 {
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.ganadores-header p {
+  font-size: 18px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.ganadores-categoria {
+  margin-bottom: 90px;
+}
+
+.ganadores-categoria h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  text-align: center;
+  padding-bottom: 25px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid #d8dfd8;
+}
+
+.podio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.foto-premiada,
+.foto-mencion {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.foto-premiada:hover,
+.foto-mencion:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,.14);
+}
+
+.foto-premiada.oro {
+  border: 2px solid #c5a059;
+}
+
+.foto-premiada.plata {
+  border: 2px solid #b5bcc3;
+}
+
+.premio-etiqueta {
+  text-align: center;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.oro .premio-etiqueta {
+  background: #c5a059;
+  color: #302510;
+}
+
+.plata .premio-etiqueta {
+  background: #dce0e4;
+  color: #343b42;
+}
+
+.foto-premiada img {
+  display: block;
+  width: 100%;
+  height: 440px;
+  object-fit: contain;
+  background: #141914;
+}
+
+.foto-informacion {
+  padding: 22px;
+  text-align: center;
+}
+
+.foto-informacion h3 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.foto-autor {
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.foto-lugar {
+  font-size: 13px;
+  color: #707870;
+  margin: 0;
+}
+
+.menciones-titulo {
+  text-align: center;
+  font-size: 23px;
+  font-weight: 600;
+  margin: 45px 0 25px;
+}
+
+.menciones-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.foto-mencion {
+  width: calc((100% - 50px) / 3);
+  max-width: 400px;
+  border-top: 3px solid #55705c;
+}
+
+.foto-mencion img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  background: #141914;
+}
+
+.foto-mencion .foto-informacion {
+  padding: 16px;
+}
+
+.foto-mencion .foto-informacion h3 {
+  font-size: 18px;
+}
+
+.foto-mencion .foto-autor {
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+
+  .ganadores-page {
+    padding: 30px 15px 60px;
+  }
+
+  .podio-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .foto-premiada img {
+    height: 340px;
+  }
+
+  .foto-mencion {
+    width: calc((100% - 15px) / 2);
+  }
+
+  .menciones-grid {
+    gap: 15px;
+  }
+
+  .foto-mencion img {
+    height: 180px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .foto-mencion {
+    width: 100%;
+  }
+
+  .foto-mencion img {
+    height: 250px;
+  }
+
+}
+
+</style>

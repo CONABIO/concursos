@@ -45,6 +45,7 @@ Rails.application.routes.draw do
 			get '/galerias/index'
 			get '/galerias/' => 'galerias#index'
       get 'finalistas', to: 'inicio#finalistas'
+      get 'ganadores', to: 'inicio#ganadores'
 
       resources :selector, only: [:index, :update] do
           collection do
@@ -97,6 +98,7 @@ Rails.application.routes.draw do
 				get '/galerias/index'
 				get '/galerias/' => 'galerias#index'
         get 'finalistas', to: 'inicio#finalistas'
+        get 'ganadores', to: 'inicio#ganadores'
 
         resources :selector, only: [:index, :update] do
           collection do
