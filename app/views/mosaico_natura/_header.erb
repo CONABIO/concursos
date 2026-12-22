@@ -94,26 +94,6 @@
             </li>
           <%end%>
 
-      <% else %>
-
-        <li class="nav-item">
-          <%= link_to(
-            "INICIAR SESIÓN",
-            new_user_mn_session_path,
-            class: "nav-link",
-            data: { turbolinks: false }
-          ) %>
-        </li>
-
-        <li class="nav-item">
-          <%= link_to(
-            "CREAR CUENTA",
-            new_user_mn_registration_path,
-            class: "nav-link",
-            data: { turbolinks: false }
-          ) %>
-        </li>
-
       <% end %>
 
       <% if params[:controller] == "mosaico_natura/inicio" &&
