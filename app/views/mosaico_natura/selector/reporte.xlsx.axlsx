@@ -1,0 +1,107 @@
+
+wb = xlsx_package.workbook
+
+styles = wb.styles
+
+header = styles.add_style(
+  b: true,
+  bg_color: "4F81BD",
+  fg_color: "FFFFFF"
+)
+
+wb.add_worksheet(name: "Participantes") do |sheet|
+
+  sheet.add_row [
+    "ID Foto",
+    "Usuario ID",
+    "Nombre",
+    "Edad",
+    "Correo electrónico",
+    "Lugar de origen",
+    "Lugar donde tomó la foto",
+    "Categoría",
+
+    # Información S3
+    "Archivo original",
+    "S3 Bucket",
+    "S3 Key",
+    "S3 Ruta",
+
+    # Campos de media_metadatos
+    "ID Metadato",
+    "Media ID",
+    "Creado",
+    "Actualizado",
+    "Título de la foto",
+    "Descripción",
+    "Técnica",
+    "Compromiso",
+    "Marca",
+    "Otra marca",
+
+    "Cómo se enteró"
+  ], style: header
+
+  @medias.each do |media|
+    usuario = media.usuario
+    next unless usuario
+
+    metadato = media.media_metadato
+
+    medio =
+      if usuario.medio == "otro"
+        usuario.otro_medio
+      else
+        MosaicoNatura::UsuarioMn::MEDIO
+          .detect { |m| m[1] == usuario.medio }
+          &.first
+      end
+
+    # Información del archivo en S3
+    s3_bucket = "mn-conabio-2026"
+
+    # Obtener directamente el valor almacenado en la BD
+    # sin invocar CarrierWave ni hacer consultas a S3.
+    archivo_original = media[:original_filename]
+
+    s3_key = "media/mn/#{media.usuario_id}/#{archivo_original}"
+
+    s3_ruta = "s3://#{s3_bucket}/#{s3_key}"
+
+    sheet.add_row [
+      media.id,
+      media.usuario_id,
+      [
+        usuario.nombre,
+        usuario.apellido_paterno,
+        usuario.apellido_materno
+      ].compact.join(" "),
+      media.edad,
+      usuario.user&.email,
+      usuario.lugar_nacimiento,
+      metadato&.localidad,
+      media.categoria&.nombre_categoria,
+
+      # Información S3
+      archivo_original,
+      s3_bucket,
+      s3_key,
+      s3_ruta,
+
+      # Campos de media_metadatos
+      metadato&.id,
+      metadato&.media_id,
+      metadato&.created_at,
+      metadato&.updated_at,
+      metadato&.titulo,
+      metadato&.descripcion,
+      metadato&.tecnica,
+      metadato&.compromiso,
+      metadato&.marca,
+      metadato&.otra_marca,
+
+      medio
+    ]
+  end
+
+end
